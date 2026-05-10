@@ -1,7 +1,5 @@
 Live Link : https://expensetracker-smoky-one.vercel.app/
 
-
-
 # Expense Tracker
 
 <video src="./public/demo_video.mp4" controls="controls" style="max-width: 100%;"></video>
