@@ -4,6 +4,8 @@ Live Link : https://expensetracker-smoky-one.vercel.app/
 
 # Expense Tracker
 
+<video src="./public/demo_video.mp4" controls="controls" style="max-width: 100%;"></video>
+
 A single-page expense tracking app built with Next.js (App Router) as part of an internship assignment. The goal was to build something genuinely useful — not a toy demo — while keeping the code clean and readable.
 
 ## What Was Built
