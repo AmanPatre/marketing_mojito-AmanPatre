@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Expense Tracker
 
-## Getting Started
+A single-page expense tracking app built with Next.js (App Router) as part of an internship assignment. The goal was to build something genuinely useful — not a toy demo — while keeping the code clean and readable.
 
-First, run the development server:
+## What Was Built
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+The app lets you log daily expenses with a name, amount (in USD), and category (Food, Travel, Marketing, Utilities, or Other). Expenses appear as cards in a list and can be deleted individually. A summary panel on the right shows the running total and a visual breakdown by category — each bar updates in real time as you add or remove entries. Below that, a currency converter fetches live exchange rates and shows your total in whichever currency you pick.
+
+The UI is fully responsive: it uses a sticky two-column layout on desktop and stacks to a single column on mobile, with the summary panel moving to the top so users always see their total without scrolling.
+
+## API Used
+
+Live exchange rates come from the **[Frankfurter API](https://www.frankfurter.app)** — a free, open-source service with no API key required. It supports USD, EUR, GBP, INR, AED and more. The fetch runs inside a `useEffect` and uses a cancellation flag to prevent stale state when the user switches currencies quickly.
+
+## Challenges Faced
+
+The trickiest part was handling the currency fetch cleanly. React's `useEffect` runs asynchronously, so if the user changes the currency dropdown fast, an earlier fetch could resolve after a later one and overwrite the correct value. The `cancelled` boolean flag inside the effect solves this — it's set to `true` in the cleanup function so any stale response just gets ignored.
+
+Getting the category breakdown bar widths to feel right also took some thought — using percentage of the total (rather than fixed pixel widths) means they're proportional and animate smoothly when expenses change.
+
+## What I'd Improve With More Time
+
+- **Persistence**: Right now expenses reset on page refresh. Adding `localStorage` sync would take maybe 20 lines but would make the app genuinely usable day-to-day.
+- **Edit support**: A way to correct a typo or wrong amount without deleting and re-adding.
+- **Date tracking**: Logging when each expense was added and filtering by day/week/month.
+- **Better mobile UX**: The form could collapse into a slide-up sheet on mobile to give more room for the expense list.
+## Folder Structure
+
+```text
+task-code/
+├── app/
+│   ├── api/
+│   │   └── exchange-rate/
+│   │       └── route.ts         # Server-side proxy for the Frankfurter API
+│   ├── globals.css              # Global styles and CSS variables (theme tokens)
+│   ├── layout.tsx               # Root layout, loads the Inter font
+│   ├── page.module.css          # Page-specific layout styles
+│   └── page.tsx                 # Main page assembling the components
+├── components/
+│   ├── CurrencyConverter/
+│   │   ├── CurrencyConverter.module.css
+│   │   └── CurrencyConverter.tsx # Component handling the exchange rate logic
+│   ├── ExpenseForm/
+│   │   ├── ExpenseForm.module.css
+│   │   └── ExpenseForm.tsx       # Input form for adding new expenses
+│   ├── ExpenseList/
+│   │   ├── ExpenseList.module.css
+│   │   └── ExpenseList.tsx       # Component displaying individual expense cards
+│   └── SummaryPanel/
+│       ├── SummaryPanel.module.css
+│       └── SummaryPanel.tsx      # Component displaying total and category breakdown
+└── public/
+    └── favicon.ico              # Marketing Mojito styled favicon
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Running Locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open [http://localhost:3000](http://localhost:3000).
